@@ -38,6 +38,8 @@ jobs:
           echo "current_version=$current_version" >> $GITHUB_OUTPUT
 
   update:
+    permissions:
+      contents: write
     needs: check
     name: Update Chocolatey
     if: ${{ github.event.inputs.force == 'true' || needs.check.outputs.update_needed == 'true' }}
