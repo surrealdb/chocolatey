@@ -19,7 +19,7 @@ jobs:
       latest_version: ${{ steps.check.outputs.latest_version }}
       current_version: ${{ steps.check.outputs.current_version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Get version
         id: check
         run: |
@@ -48,7 +48,7 @@ jobs:
       run:
         shell: powershell
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Install tooling
         run: |
           choco install au checksum -y
@@ -73,7 +73,7 @@ jobs:
           api_key: ${{ secrets.CHOCOLATEY_API_KEY }}
           au_Force: ${{ github.event.inputs.force }}
       - name: Commit repository changes
-        uses: EndBug/add-and-commit@v9
+        uses: EndBug/add-and-commit@a94899bca583c204427a224a7af87c02f9b325d5 # v9.1.4
         with:
           message: "[GitHub Actions] Updating SurrealDB on Chocolatey ${{ needs.check.outputs.latest_version }}"
           add: "."
